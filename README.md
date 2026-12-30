@@ -1,11 +1,13 @@
 # US vehicle recall lookup
 
-Search the public NHTSA register by make, model and year. Review the campaign number and remedy with the manufacturer.
+Search public NHTSA recall campaigns by vehicle make, model and year. Each result includes the campaign number, affected component, summary and remedy when available.
 
-## Refresh public data
+## Run locally
 
-Run `python serve.py` here and open http://127.0.0.1:8013 to use a local connection to the public provider. No account required. Refreshes are manual. Public services can be rate limited.
+From the extracted repository, run `python serve.py` and open [the search page](http://127.0.0.1:8013). Enter the vehicle details and run the search. The lookup requires an internet connection and no API key.
 
-## Check the implementation
+Results apply to model-year campaigns. For an individual vehicle, confirm the VIN through [NHTSA](https://www.nhtsa.gov/recalls) or the manufacturer.
 
-Run `node test.cjs` with Node.js 20 or later from the repository root.
+## Verify
+
+Run `node test.cjs` with Node.js 20 or later. The tests use a simulated response to check query encoding, invalid responses and campaign display without calling the live service.
